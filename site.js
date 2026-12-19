@@ -169,3 +169,38 @@ if($('.steps')){
  $('#print').hidden=false
  $('#print').onclick=()=>window.print()
 }
+if($('.concept-strip')){
+ const strip=$('.concept-strip'),slides=[...strip.children],links=[...document.querySelectorAll('.concept-list a')]
+ const motion=()=>reduced.matches?'instant':'smooth'
+ const selected=()=>Math.round(strip.scrollLeft/strip.clientWidth)
+ let active=-1
+ function syncGallery(){
+  const index=Math.min(slides.length-1,Math.max(0,selected()))
+  $('.concept-rule').style.setProperty('--progress',strip.scrollLeft/strip.clientWidth*100+'%')
+  if(index===active)return
+  active=index
+  links.forEach((link,i)=>i===index?link.setAttribute('aria-current','true'):link.removeAttribute('aria-current'))
+  $('#position').textContent=String(index+1).padStart(2,'0')+' / 08'
+  $('#selected-concept').textContent=slides[index].querySelector('h3').textContent
+ }
+ function showSlide(n){
+  const i=(n+slides.length)%slides.length
+  strip.scrollTo({left:i*strip.clientWidth,behavior:Math.abs(i-active)>1?'instant':motion()})
+ }
+ $('.gallery-buttons').hidden=false
+ document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>showSlide(selected()+Number(button.dataset.step)))
+ links.forEach((link,i)=>link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  showSlide(i)
+  strip.focus({preventScroll:true})
+  $('#future').scrollIntoView({block:'start',behavior:motion()})
+ })
+ strip.onkeydown=e=>{
+  const dest={ArrowRight:selected()+1,ArrowLeft:selected()-1,Home:0,End:slides.length-1}
+  if(Object.hasOwn(dest,e.key)){e.preventDefault();showSlide(dest[e.key])}
+ }
+ strip.addEventListener('scroll',syncGallery,{passive:true})
+ new ResizeObserver(syncGallery).observe(strip)
+ syncGallery()
+}
