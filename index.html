@@ -1,40 +1,32 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jayden Bharatsingh — Software Developer</title>
-<style>
-*{box-sizing:border-box}body{background:#101110;color:#f6f3ea;margin:auto;width:90%;max-width:1480px;font:16px Arial,sans-serif}header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer{padding:24px 0}header{border-bottom:1px solid #373735}a{color:inherit;text-decoration:none}a:hover{color:#ff9867}strong{letter-spacing:-2px;font-size:26px}i{color:#ff925e}h1{font-size:min(10.1vw,166px);letter-spacing:-.082em;line-height:1;margin:5vw 0 22px;font-weight:500}p{color:#c5c4bf;line-height:1.5;margin:0;max-width:550px;text-wrap:pretty}.label,footer{font:12px monospace;letter-spacing:.06em;text-transform:uppercase}.label{color:#bcbbb4}section{margin:64px 0 36px}footer{border-top:1px solid #373735;color:#aaa} @media(max-width:680px){h1{font-size:14.7vw;margin-top:46px}.row{align-items:start;flex-direction:column;gap:14px}section{margin-top:40px}.label{font-size:11px}}
-.project{margin-top:22px;background:#fff2de;color:#211820;align-self:flex-start;border-radius:30px;padding:13px 21px;font-weight:600}.project:hover{color:#211820;background:#ffb28c}
-article{margin-top:18px;padding:clamp(24px,3.5vw,64px);display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);align-items:center;gap:4vw;border:1px solid #ffffff1a;border-radius:22px;background:radial-gradient(ellipse at 74% 10%,#713b3880,transparent 61%),linear-gradient(135deg,#211d20,#16151c)}
-h2{font:italic 500 clamp(68px,8vw,130px)/1 Georgia,serif;letter-spacing:-.075em;margin:0 0 20px}
-article p{color:#e3d9d6;max-width:335px}.project{display:inline-block}
-figure{margin:0;min-width:0}img{width:100%;height:auto;display:block;border-radius:2%;outline:1px solid #ffffff28;box-shadow:0 18px 42px #0006}
-figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;color:#c8bec1;font-size:13px}
-button{font:inherit;background:transparent;border:1px solid #ffffff33;border-radius:20px;padding:8px 14px;cursor:pointer;color:#eee}
-button[aria-pressed=true]{color:#171518;background:#ffdcaa}button:hover{border-color:#ffdcaa}
-@media(max-width:760px){article{grid-template-columns:1fr;gap:28px}article p{max-width:none}figcaption{justify-content:center}h2{margin-bottom:12px}}
-</style>
-<header><strong>JB<i>.</i></strong><a href="https://github.com/bharatsjk">GitHub ↗</a></header>
-<main><h1>Jayden Bharatsingh</h1>
-<div class="row"><p>I'm a software developer in Michigan. I built Drift to turn videos into live Mac wallpapers. The first beta is available now.</p><span class="label">Michigan, USA &nbsp; / &nbsp; ET</span></div>
-<section><div class="row label"><span>01 &nbsp; / &nbsp; Current project</span><span><i>●</i> &nbsp; Public beta 1 &nbsp; · &nbsp; macOS</span></div>
-<article>
-<div><h2><a href="drift.html">Drift</a></h2>
-<p>Turn your own videos into live Mac wallpapers. Trim the loop, adjust the colors and preview each change before it reaches your desktop.</p>
-<a class="project" href="drift.html">Explore Drift &nbsp; ↗</a></div>
-<figure>
-<a href="drift.html"><img id="editor" width="1024" height="650" src="assets/color.png" alt="Drift’s Color panel with a sunset preview and color presets"></a>
-<figcaption><span>Editor preview · Sample artwork</span><div role="group" aria-label="Preview panel">
-<button data-panel="color" aria-pressed="true">Color</button>
-<button data-panel="playback" aria-pressed="false">Playback</button>
-</div></figcaption></figure></article></section></main>
-<footer>© 2026 Jayden Bharatsingh <a href="#">Top ↑</a></footer>
-<script>
-const panels=document.querySelectorAll('[data-panel]')
-const editor=document.querySelector('#editor')
-panels.forEach(button=>button.onclick=()=>{
- const color=button.dataset.panel==='color'
- editor.src=color?"assets/color.png":"assets/playback.png"
- editor.alt=color?'Drift’s Color panel with a sunset preview and color presets':'Drift’s Playback panel with speed, brightness, framing and loop controls'
- panels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
-})
-</script></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jayden Bharatsingh — Software developer</title><meta name="description" content="Independent software developer in Michigan. Explore Drift, a live wallpaper editor for Mac.">
+<meta property="og:title" content="Jayden Bharatsingh — Software developer"><meta property="og:description" content="Independent software developer in Michigan. Explore Drift, a live wallpaper editor for Mac.">
+<meta property="og:image" content="https://bharatsjk.github.io/assets/color.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<body><header class="wrap"><a class="brand" href="#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
+
+<main id="home"><div class="hero"><canvas aria-hidden="true"></canvas>
+<div class="wrap"><div class="label"><span class="dot"></span>Independent software developer</div>
+<h1>Jayden <em>Bharatsingh</em></h1>
+<p>I build software in Michigan. My first public beta, Drift, turns your videos into live Mac wallpapers.</p>
+<div class="actions"><a class="cta" href="#work">See my work <span>↓</span></a><a href="https://github.com/bharatsjk">GitHub ↗</a></div>
+<div class="row meta"><span>Michigan, US &nbsp; / &nbsp; <time></time></span><button id="motion">Pause motion Ⅱ</button></div></div></div>
+<section class="wrap ruled" id="work"><div class="row label"><span>01 &nbsp; / &nbsp; Current project</span><span><span class="dot"></span>Public beta 1 · macOS</span></div>
+<article class="feature"><div><h2 class="display"><a href="drift.html">Drift</a></h2>
+<p>Find a loop you love, tune the colors and place a clock behind the subject. Your files and windows stay in front.</p>
+<div class="actions"><a class="cta" href="drift.html">Explore Drift <span>↗</span></a></div></div>
+<figure><div class="stage"><img src="assets/color.png" alt="Drift’s native Color editor with a mountain wallpaper" width="1024" height="650"><div class="sample" aria-hidden="true"><img src="assets/color.png" alt=""></div></div>
+<div class="switch"><div role="group" aria-label="Sample color"><button data-look="amber">Amber</button> <button data-look="glacier">Glacier</button> <button data-look="noir">Noir</button></div>
+<label>Brightness <input type="range" min="20" max="100" value="100" id="light"><output for="light" id="level">100%</output></label></div>
+<figcaption class="caption"><button id="scene">Switch wallpaper ↻</button> · Web demo with sample artwork.</figcaption></figure></article></section>
+<section class="wrap split bio ruled" id="about"><div><div class="label">02 &nbsp; / &nbsp; About</div><h2>Behind the <em class="accent">build.</em></h2></div>
+<div><p class="lead">I started Drift because I wanted to put a video on my Mac desktop and still be able to click my files.</p>
+<p>My background is in hands-on IT support at Walbridge. I worked on PC setup, device enrollment and troubleshooting. I still like working that way when I write software. Build something, use it every day and fix what gets in the way.</p>
+<p>For Drift, I used SwiftUI for the editor, AVFoundation for playback and Core Image for color adjustments.</p>
+<div id="activity"></div><div class="actions"><a href="https://github.com/bharatsjk">GitHub activity ↗</a><a href="https://github.com/bharatsjk/Drift">Drift source ↗</a></div></div></section>
+<section class="wrap ruled contact row" id="contact"><div><div class="label">03 &nbsp; / &nbsp; Contact</div><h3>Have an idea for Drift?</h3><p>Tell me what you’d like to do with your desktop.</p></div>
+<a class="cta" href="https://github.com/bharatsjk/Drift/issues">Send feedback on GitHub ↗</a></section></main>
+<footer class="wrap">© 2026 Jayden Bharatsingh <a href="https://github.com/bharatsjk">GitHub ↗</a><a href="#">Top ↑</a></footer>
+<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="drift.html">Drift beta</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
+</body></html>

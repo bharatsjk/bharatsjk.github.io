@@ -1,68 +1,37 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drift — Live wallpapers for Mac · Jayden Bharatsingh</title>
-<meta name="description" content="Turn your own videos into live wallpapers for macOS. Explore Drift’s editor and download Public Beta 1 for Apple Silicon.">
-<style>
-*{box-sizing:border-box}body{background:#101110;color:#faf4e9;margin:auto;width:90%;max-width:1480px;font:16px Arial,sans-serif}
-a{color:inherit;text-decoration:none}a:hover{color:#ffb18a}header,footer,.links,nav{display:flex;align-items:center;gap:22px}header,footer{justify-content:space-between;padding:24px 0}header{border-bottom:1px solid #ffffff24}strong{letter-spacing:-2px;font-size:26px}i,.accent{color:#ffa27b}
-.hero{display:grid;grid-template-columns:36fr 64fr;gap:4vw;padding:clamp(56px,7vw,105px) 0;align-items:center}
-h1,h2,h3,p,figure{margin:0}h1{font:italic 500 clamp(100px,11vw,185px)/1.05 Georgia,serif;letter-spacing:-.08em;margin:12px 0 22px}
-.label,footer{font:12px monospace;text-transform:uppercase;letter-spacing:.08em}p{line-height:1.55;color:#c5c4bf;text-wrap:pretty}.lead{font-size:clamp(18px,1.45vw,24px);max-width:420px}
-.download{display:inline-block;border-radius:32px;color:#201516;background:#ffdfae;padding:16px 23px;font-weight:bold;margin:28px 0 12px}.download:hover{background:#ffb58c;color:#211820}
-small,figcaption{display:block;font-size:13px;line-height:1.5;color:#bcbab6}
-figure{min-width:0;position:relative}figure:before{content:"";position:absolute;inset:-7%;background:radial-gradient(ellipse,#a4574d80,transparent 70%);z-index:-1}
-img{display:block;width:100%;height:auto;border-radius:2%;outline:1px solid #ffffff2b;box-shadow:0 20px 45px #0006;cursor:zoom-in}
-nav{gap:6px;margin:22px 0 10px}button{border:1px solid #ffffff29;border-radius:24px;background:transparent;color:#ddd;padding:9px 16px;cursor:pointer;font:14px Arial,sans-serif}button:hover,button[aria-pressed=true]{background:#faf4e9;color:#101110}
-section,footer{border-top:1px solid #ffffff24}section{padding:52px 0}h2{font-size:clamp(34px,4vw,68px);font-weight:500;letter-spacing:-.055em;margin-bottom:32px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}h3{font-size:22px;letter-spacing:-.035em;margin:18px 0 10px;font-weight:500}
-.install{display:grid;grid-template-columns:1fr 1.4fr;gap:4vw}ol{padding-left:22px;margin:0 0 20px;line-height:1.6}li{padding-left:6px;margin-bottom:8px}li::marker{color:#ffba90}.install p{margin-bottom:14px}.install a{text-decoration:underline;text-underline-offset:4px}footer{color:#aaa}
-@media(max-width:850px){.hero,.features,.install{grid-template-columns:1fr;gap:32px}.hero,section{padding:38px 0}.lead{max-width:540px}.install h2{margin:0}.links{font-size:14px;gap:14px}button{padding:9px 13px}footer{font-size:10px}}
-</style></head>
-<body>
-<header><a href="index.html" aria-label="Jayden Bharatsingh home"><strong>JB<i>.</i></strong></a><div class="links"><a href="index.html">← Portfolio</a><a href="https://github.com/bharatsjk/Drift">GitHub ↗</a></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drift — Live wallpapers for Mac</title><meta name="description" content="Explore the editor, see screenshots and download Drift for Apple Silicon.">
+<meta property="og:title" content="Drift — Live wallpapers for Mac"><meta property="og:description" content="Explore the editor, see screenshots and download Drift for Apple Silicon.">
+<meta property="og:image" content="https://bharatsjk.github.io/assets/color.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<body><header class="wrap"><a class="brand" href="index.html#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="index.html#home">Home</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
 <main>
-<div class="hero">
+<div class="product split wrap">
 <div><span class="label accent">● &nbsp; Public beta 1 &nbsp; / &nbsp; macOS</span>
-<h1>Drift</h1>
+<h1 class="display">Drift</h1>
 <p class="lead">Turn a video into a live wallpaper. Find the perfect loop, shape the light and watch it play behind your Mac’s desktop icons.</p>
-<a class="download" href="assets/Drift-v1.0.0-beta.1-macOS-arm64.zip" download>Download for Mac &nbsp; ↓</a>
-<small>Apple Silicon · macOS 14+ · ZIP, 1 MB<br>Not notarized by Apple. <a href="#install" class="accent">Install notes ↘</a></small>
+<a class="cta" href="assets/Drift-v1.0.0-beta.1-macOS-arm64.zip" download>Download for Mac &nbsp; ↓</a>
+<small>Apple Silicon · macOS 14+ · ZIP, 1 MB<br>Not notarized by Apple. <a href="#install" class="accent">Install notes ↘</a></small><small id="count"></small>
 </div>
-<figure>
+<figure class="gallery">
 <a href="assets/playback.png" id="full" target="_blank" rel="noopener"><img id="shot" width="1024" height="650" src="assets/playback.png" alt="Drift playback editor with a sunset sample and loop controls"></a>
-<nav aria-label="Editor screenshots"><button aria-pressed="true" data-shot="playback">Playback</button><button aria-pressed="false" data-shot="color">Color</button><button aria-pressed="false" data-shot="welcome">Import</button></nav>
-<figcaption aria-live="polite" id="caption">Editor preview with sample artwork. Select the image to enlarge.</figcaption>
+<div class="tabs" role="group" aria-label="Editor screenshots"><button aria-pressed="true" data-shot="playback">Playback</button><button aria-pressed="false" data-shot="color">Color</button><button aria-pressed="false" data-shot="welcome">Import</button></div>
+<figcaption class="caption" aria-live="polite" id="caption">Editor preview with sample artwork. Select the image to enlarge.</figcaption>
 </figure>
 </div>
-<section><h2>From a clip to a desktop.</h2>
-<div class="features">
+<section class="wrap ruled"><h2>From a clip to a desktop.</h2>
+<div class="cols">
 <div><span class="label accent">01 / Motion</span><h3>Find the loop</h3><p>Drop in an MP4 or MOV, choose the first and last frames of the loop and soften the transition with a crossfade. Zoom and reposition the video to leave room for your files.</p></div>
 <div><span class="label accent">02 / Color</span><h3>Set the mood</h3><p>Start with Amber, Glacier or Noir. Adjust exposure, temperature and saturation, then add bloom or grain. Export a recipe to share your settings while keeping the video private.</p></div>
 <div><span class="label accent">03 / Layers</span><h3>Put time in the scene</h3><p>Place a clock behind the subject, guide sparks with your cursor or visualize the clip’s soundtrack while it stays muted. Depth effects are experimental and may use more power.</p></div>
 </div></section>
-<section class="install" id="install"><div><h2>Try the beta.</h2><span class="label accent">v1.0.0-beta.1</span></div>
+<section class="wrap install split ruled" id="install"><div><h2>Try the beta.</h2><span class="label accent">v1.0.0-beta.1</span></div>
 <div><ol><li>Download and unzip the Mac app above. Drag <b>Drift.app</b> into Applications.</li><li>Open Drift, drop in a video and select <b>Apply wallpaper</b>. Keep the original file on your Mac.</li><li>Press ⌘L to build a playlist. Use the menu bar to pause playback or remove the wallpaper.</li></ol>
 <p>This beta is locally signed and hasn’t been notarized by Apple. macOS may block it from opening. You can also <a href="https://github.com/bharatsjk/Drift">review the source and build it yourself</a>.</p>
 <p>Connected screens mirror the same video. Battery saver pauses the wallpaper on battery power or in Low Power Mode.</p>
 <a class="accent" href="https://github.com/bharatsjk/Drift/issues">Report a bug ↗</a></div></section>
 </main>
-<footer>© 2026 Jayden Bharatsingh <a href="#">Top ↑</a></footer>
-<script>
-const notes={
- playback:['Drift playback editor with a sunset sample and loop controls','Editor preview with sample artwork. Select the image to enlarge.'],
- color:['Drift color controls and a warm mountain illustration','Color editor with sample artwork. Select the image to enlarge.'],
- welcome:['Drift import screen with the Choose Video button','The import screen accepts local MP4 and MOV videos.']
-}
-const buttons=document.querySelectorAll('nav button')
-buttons.forEach(b=>b.onclick=()=>{
- const name=b.dataset.shot, url='assets/'+name+'.png'
- const img=document.querySelector('#shot')
- img.src=url;img.alt=notes[name][0]
- document.querySelector('#full').href=url
- document.querySelector('#caption').textContent=notes[name][1]
- buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
-})
-</script></body></html>
+
+<footer class="wrap">© 2026 Jayden Bharatsingh <a href="https://github.com/bharatsjk">GitHub ↗</a><a href="#">Top ↑</a></footer>
+<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="index.html#home">Home</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="drift.html">Drift beta</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
+</body></html>
