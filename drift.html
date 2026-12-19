@@ -1,24 +1,32 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drift — Live wallpapers for Mac</title><meta name="description" content="Explore the editor, see screenshots and download Drift for Apple Silicon.">
-<meta property="og:title" content="Drift — Live wallpapers for Mac"><meta property="og:description" content="Explore the editor, see screenshots and download Drift for Apple Silicon.">
+<title>Drift — Live wallpapers for Mac</title><meta name="description" content="Download Drift Beta 2 for Apple Silicon. Turn a video into a live wallpaper, save favorites and control playback from the menu bar.">
+<meta property="og:title" content="Drift — Live wallpapers for Mac"><meta property="og:description" content="Download Drift Beta 2 for Apple Silicon. Turn a video into a live wallpaper, save favorites and control playback from the menu bar.">
 <meta property="og:image" content="https://bharatsjk.github.io/assets/color.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css?v=6"><script defer src="site.js?v=6"></script></head>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css?v=6"><script defer src="site.js?v=7"></script></head>
 <body><header class="wrap"><a class="brand" href="index.html#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="index.html#work">Current</a><a href="index.html#past">Past</a><a href="index.html#future">Future</a><a href="index.html#about">About</a><a href="experience.html">Experience</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
 <main>
 <div class="product split wrap">
-<div><span class="label accent">● &nbsp; Public beta 1 &nbsp; / &nbsp; macOS</span>
+<div><span class="label accent">● &nbsp; Public Beta 2 &nbsp; / &nbsp; macOS</span>
 <h1 class="display">Drift</h1>
 <p class="lead">Turn a video into a live wallpaper. Find the perfect loop, shape the light and watch it play behind your Mac’s desktop icons.</p>
-<a class="cta" href="assets/Drift-v1.0.0-beta.1-macOS-arm64.zip" download>Download for Mac &nbsp; ↓</a>
-<small>Apple Silicon · macOS 14+ · ZIP, 1 MB<br>Not notarized by Apple. <a href="#install" class="accent">Install notes ↘</a></small><small id="count"></small>
+<a class="cta" href="https://github.com/bharatsjk/Drift/releases/download/v1.0.0-beta.2/Drift-v1.0.0-beta.2-macOS-arm64.zip">Download for Mac &nbsp; ↓</a>
+<small>Apple Silicon · macOS 14+ · ZIP, 1.33 MB<br>Not notarized by Apple. <a href="#install" class="accent">Install notes ↘</a></small><small id="count"></small>
 </div>
 <figure class="gallery">
 <a href="assets/playback.png" id="full" target="_blank" rel="noopener"><img id="shot" width="1024" height="650" src="assets/playback.png" alt="Drift playback editor with a sunset sample and loop controls"></a>
-<div class="tabs" role="group" aria-label="Editor screenshots"><button aria-pressed="true" data-shot="playback">Playback</button><button aria-pressed="false" data-shot="color">Color</button><button aria-pressed="false" data-shot="welcome">Import</button></div>
+<div class="tabs" role="group" aria-label="Editor screenshots"><button aria-pressed="true" data-shot="playback">Playback</button><button aria-pressed="false" data-shot="color">Color</button><button aria-pressed="false" data-shot="welcome-beta2">Welcome</button></div>
 <figcaption class="caption" aria-live="polite" id="caption">Editor preview with sample artwork. Select the image to enlarge.</figcaption>
 </figure>
 </div>
+<section class="wrap ruled" id="beta-2">
+<a class="label accent" href="https://github.com/bharatsjk/Drift/releases/tag/v1.0.0-beta.2">Beta 2 release notes ↗</a>
+<h2>What’s new in Beta 2.</h2>
+<div class="cols">
+<div><span class="label accent">01 / Menu bar</span><h3>Stay in your workspace</h3><p>Click the waves in the menu bar to switch wallpapers, pause a loop or dim the video without changing your screen brightness.</p></div>
+<div><span class="label accent">02 / Performance</span><h3>Choose your frame rate</h3><p>Eco caps playback at 24 FPS. Balanced adapts on battery. Performance supports up to 120 FPS on compatible displays. You can adjust each setting under Desktop.</p></div>
+<div><span class="label accent">03 / Library</span><h3>Return to a favorite</h3><p>Press ⌘F to save a favorite and ⌘L to browse recent picks. If you move a clip, locate it in the library to keep your edits.</p></div>
+</div></section>
 <section class="wrap ruled"><h2>From a clip to a desktop.</h2>
 <div class="cols">
 <div><span class="label accent">01 / Motion</span><h3>Find the loop</h3><p>Drop in an MP4 or MOV, choose the first and last frames of the loop and soften the transition with a crossfade. Zoom and reposition the video to leave room for your files.</p></div>
@@ -29,13 +37,13 @@
 <div class="switch"><div role="group" aria-label="Sample color"><button data-look="amber">Amber</button> <button data-look="glacier">Glacier</button> <button data-look="noir">Noir</button></div>
 <label>Brightness <input type="range" min="20" max="100" value="100" id="light"><output for="light" id="level">100%</output></label></div>
 <figcaption class="caption"><button id="scene">Switch wallpaper ↻</button> · Web demo with sample artwork.</figcaption></figure></div><div id="activity"></div></section>
-<section class="wrap install split ruled" id="install"><div><h2>Try the beta.</h2><span class="label accent">v1.0.0-beta.1</span></div>
-<div><ol><li>Download and unzip the Mac app above. Drag <b>Drift.app</b> into Applications.</li><li>Open Drift, drop in a video and select <b>Apply wallpaper</b>. Keep the original file on your Mac.</li><li>Press ⌘L to build a playlist. Use the menu bar to pause playback or remove the wallpaper.</li></ol>
+<section class="wrap install split ruled" id="install"><div><h2>Try the beta.</h2><span class="label accent">v1.0.0-beta.2</span></div>
+<div><ol><li>Quit any earlier version of Drift. Download and unzip the Mac app above. Drag <b>Drift.app</b> into Applications.</li><li>Open Drift, drop in a video and select <b>Apply wallpaper</b>. Keep the original file on your Mac.</li><li>Press ⌘L to build a playlist. Use the menu bar to pause playback or remove the wallpaper.</li></ol>
 <p>This beta is locally signed and hasn’t been notarized by Apple. macOS may block it from opening. You can also <a href="https://github.com/bharatsjk/Drift">review the source and build it yourself</a>.</p>
-<p>Connected screens mirror the same video. Battery saver pauses the wallpaper on battery power or in Low Power Mode.</p>
+<p>Connected screens mirror the same video. Turn on Pause on battery to stop playback when unplugged or in Low Power Mode. Press ⌘I to replay the welcome screen or turn off daily GitHub update checks.</p>
 <a class="accent" href="https://github.com/bharatsjk/Drift/issues">Report a bug ↗</a></div></section>
 </main>
 
 <footer class="wrap">© 2026 Jayden Bharatsingh <a href="https://github.com/bharatsjk">GitHub ↗</a><a href="#">Top ↑</a></footer>
-<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="index.html#work">Current</a><a href="index.html#past">Past</a><a href="index.html#future">Future</a><a href="index.html#about">About</a><a href="experience.html">Experience</a><a href="drift.html">Drift beta</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
+<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="index.html#work">Current</a><a href="index.html#past">Past</a><a href="index.html#future">Future</a><a href="index.html#about">About</a><a href="experience.html">Experience</a><a href="drift.html">Drift Beta 2</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
 </body></html>
