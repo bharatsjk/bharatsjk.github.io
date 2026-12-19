@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jayden Bharatsingh — Software Developer</title>
+<style>
+*{box-sizing:border-box}body{background:#101110;color:#f6f3ea;margin:auto;width:90%;max-width:1480px;font:16px Arial,sans-serif}header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer{padding:24px 0}header{border-bottom:1px solid #373735}a{color:inherit;text-decoration:none}a:hover{color:#ff9867}strong{letter-spacing:-2px;font-size:26px}i{color:#ff925e}h1{font-size:min(10.1vw,166px);letter-spacing:-.082em;line-height:1;margin:5vw 0 22px;font-weight:500}p{color:#c5c4bf;line-height:1.5;margin:0;max-width:550px;text-wrap:pretty}.label,footer{font:12px monospace;letter-spacing:.06em;text-transform:uppercase}.label{color:#bcbbb4}section{margin:64px 0 36px}footer{border-top:1px solid #373735;color:#aaa} @media(max-width:680px){h1{font-size:14.7vw;margin-top:46px}.row{align-items:start;flex-direction:column;gap:14px}section{margin-top:40px}.label{font-size:11px}}
+.project{margin-top:22px;background:#fff2de;color:#211820;align-self:flex-start;border-radius:30px;padding:13px 21px;font-weight:600}.project:hover{color:#211820;background:#ffb28c}
+article{margin-top:18px;padding:clamp(24px,3.5vw,64px);display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);align-items:center;gap:4vw;border:1px solid #ffffff1a;border-radius:22px;background:radial-gradient(ellipse at 74% 10%,#713b3880,transparent 61%),linear-gradient(135deg,#211d20,#16151c)}
+h2{font:italic 500 clamp(68px,8vw,130px)/1 Georgia,serif;letter-spacing:-.075em;margin:0 0 20px}
+article p{color:#e3d9d6;max-width:335px}.project{display:inline-block}
+figure{margin:0;min-width:0}img{width:100%;height:auto;display:block;border-radius:2%;outline:1px solid #ffffff28;box-shadow:0 18px 42px #0006}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;color:#c8bec1;font-size:13px}
+button{font:inherit;background:transparent;border:1px solid #ffffff33;border-radius:20px;padding:8px 14px;cursor:pointer;color:#eee}
+button[aria-pressed=true]{color:#171518;background:#ffdcaa}button:hover{border-color:#ffdcaa}
+@media(max-width:760px){article{grid-template-columns:1fr;gap:28px}article p{max-width:none}figcaption{justify-content:center}h2{margin-bottom:12px}}
+</style>
+<header><strong>JB<i>.</i></strong><a href="https://github.com/bharatsjk">GitHub ↗</a></header>
+<main><h1>Jayden Bharatsingh</h1>
+<div class="row"><p>I'm a software developer in Michigan. I built Drift to turn videos into live Mac wallpapers. The first beta is available now.</p><span class="label">Michigan, USA &nbsp; / &nbsp; ET</span></div>
+<section><div class="row label"><span>01 &nbsp; / &nbsp; Current project</span><span><i>●</i> &nbsp; Public beta 1 &nbsp; · &nbsp; macOS</span></div>
+<article>
+<div><h2><a href="drift.html">Drift</a></h2>
+<p>Turn your own videos into live Mac wallpapers. Trim the loop, adjust the colors and preview each change before it reaches your desktop.</p>
+<a class="project" href="drift.html">Explore Drift &nbsp; ↗</a></div>
+<figure>
+<a href="drift.html"><img id="editor" width="1024" height="650" src="assets/color.png" alt="Drift’s Color panel with a sunset preview and color presets"></a>
+<figcaption><span>Editor preview · Sample artwork</span><div role="group" aria-label="Preview panel">
+<button data-panel="color" aria-pressed="true">Color</button>
+<button data-panel="playback" aria-pressed="false">Playback</button>
+</div></figcaption></figure></article></section></main>
+<footer>© 2026 Jayden Bharatsingh <a href="#">Top ↑</a></footer>
+<script>
+const panels=document.querySelectorAll('[data-panel]')
+const editor=document.querySelector('#editor')
+panels.forEach(button=>button.onclick=()=>{
+ const color=button.dataset.panel==='color'
+ editor.src=color?"assets/color.png":"assets/playback.png"
+ editor.alt=color?'Drift’s Color panel with a sunset preview and color presets':'Drift’s Playback panel with speed, brightness, framing and loop controls'
+ panels.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+})
+</script></html>
