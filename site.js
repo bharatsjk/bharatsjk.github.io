@@ -25,9 +25,9 @@ function updateNav(){
 addEventListener('scroll',updateNav,{passive:true})
 addEventListener("hashchange",updateNav)
 updateNav()
-if($('time')){
+if($('.meta time')){
  const format=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
- const tick=()=>$('time').textContent=format.format(Date.now())
+ const tick=()=>$('.meta time').textContent=format.format(Date.now())
  tick();setInterval(tick,15000)
 }
 const wave=$('canvas')
@@ -142,26 +142,30 @@ if($('#scene')){
    }).catch(()=>{})
  }
 }
-if($('.events')){
- const list=$('.events'),sort=$('#chronology'),printButton=$('#print')
- const filters=[...document.querySelectorAll('[data-filter]')]
- const status=$('.history [role=status]')
- let ascending=false
- $('.filters').hidden=sort.hidden=printButton.hidden=false
- function announce(){
-  if(innerWidth>940)window.scrollTo({top:0,behavior:"instant"})
-  status.textContent=list.querySelectorAll('li:not([hidden])').length+' milestones, '+(ascending?'oldest':'newest')+' first'
+if($('.steps')){
+ const steps=[...document.querySelectorAll('.steps li')]
+ const links=[...document.querySelectorAll('.track a')]
+ const track=$('.track')
+ let active=-1
+ function follow(){
+  const middle=innerHeight*.54
+  let index=0
+  steps.forEach((step,i)=>{if(step.getBoundingClientRect().top<=middle)index=i})
+  if(active===index)return
+  active=index
+  steps.forEach((step,i)=>{
+   step.classList.toggle('current-step',i===index)
+   links[i].classList.toggle('passed',i<index)
+   if(i===index)links[i].setAttribute('aria-current','step')
+   else links[i].removeAttribute('aria-current')
+  })
+  $('.counter').textContent=String(index+1).padStart(2,'0')+' / 06'
+  track.style.setProperty('--progress',index/(steps.length-1)*100+'%')
  }
- filters.forEach(b=>b.onclick=()=>{
-  for(const item of list.children)item.hidden=b.dataset.filter!=='all'&&!item.dataset.kind.split(' ').includes(b.dataset.filter)
-  filters.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
-  announce()
- })
- sort.onclick=()=>{
-  ascending=!ascending
-  list.append(...Array.from(list.children).reverse())
-  sort.textContent=ascending?'Newest first ↓':'Oldest first ↑'
-  announce()
- }
- printButton.onclick=()=>window.print()
+ addEventListener('scroll',follow,{passive:true})
+ addEventListener('resize',follow)
+ follow()
+ $('.steps').classList.add('enhanced')
+ $('#print').hidden=false
+ $('#print').onclick=()=>window.print()
 }
