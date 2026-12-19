@@ -12,6 +12,7 @@ addEventListener('keydown',e=>{
 })
 const sections=[...document.querySelectorAll('main[id],section[id]')]
 function updateNav(){
+ if(document.body.classList.contains("career")){document.body.classList.toggle("scrolled",scrollY>64);return}
  document.body.classList.toggle('scrolled',scrollY>64)
  const visible=sections.filter(el=>el.getBoundingClientRect().top<innerHeight*.45)
  const current=visible.find(el=>location.hash==="#"+el.id&&el.getBoundingClientRect().bottom>90) || (innerHeight+scrollY>=document.documentElement.scrollHeight-2 ? $("#about") : visible.pop())
@@ -140,4 +141,27 @@ if($('#scene')){
     }
    }).catch(()=>{})
  }
+}
+if($('.events')){
+ const list=$('.events'),sort=$('#chronology'),printButton=$('#print')
+ const filters=[...document.querySelectorAll('[data-filter]')]
+ const status=$('.history [role=status]')
+ let ascending=false
+ $('.filters').hidden=sort.hidden=printButton.hidden=false
+ function announce(){
+  if(innerWidth>940)window.scrollTo({top:0,behavior:"instant"})
+  status.textContent=list.querySelectorAll('li:not([hidden])').length+' milestones, '+(ascending?'oldest':'newest')+' first'
+ }
+ filters.forEach(b=>b.onclick=()=>{
+  for(const item of list.children)item.hidden=b.dataset.filter!=='all'&&!item.dataset.kind.split(' ').includes(b.dataset.filter)
+  filters.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+  announce()
+ })
+ sort.onclick=()=>{
+  ascending=!ascending
+  list.append(...Array.from(list.children).reverse())
+  sort.textContent=ascending?'Newest first ↓':'Oldest first ↑'
+  announce()
+ }
+ printButton.onclick=()=>window.print()
 }
