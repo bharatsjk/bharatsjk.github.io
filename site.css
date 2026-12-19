@@ -18,3 +18,24 @@ dialog{background:#211e1b;border:1px solid var(--line);color:inherit;border-radi
 @media(max-width:380px){nav a{padding:6px 7px}.brand{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.stage{transform:none}}
 #scene{color:var(--accent)}.sample.aurora img{visibility:hidden}.aurora{background:radial-gradient(ellipse at 20% 5%,#256470,transparent 60%),linear-gradient(#0c142c,#231342 74%,#0d101b)}.aurora:before,.aurora:after{content:'';position:absolute;inset:-40%;background:repeating-radial-gradient(ellipse at 50% 0%,transparent 0 33%,#77f9d2a1 39%,#5f64ee66 41%,transparent 49%);transform:rotate(-24deg);filter:blur(8px);animation:sway 8s ease-in-out infinite alternate}.aurora:after{transform:rotate(20deg);opacity:.6;animation-delay:-5s}@keyframes sway{to{translate:15% 15%}}#activity:not(:empty){margin-top:18px}#activity a{display:block;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;overflow-wrap:anywhere}
+.journey h2{margin:36px 0 48px}
+#reverse{font:inherit;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+#timeline{margin:0;padding:0;list-style:none}
+#timeline li{margin:0;padding:0;display:grid;grid-template-columns:23% 1fr}
+#timeline li>div{padding-top:3px}
+#timeline article{position:relative;padding:0 0 60px clamp(32px,5vw,85px);border-left:1px solid #f8cd953d}
+#timeline li:last-child article{border-color:transparent;padding-bottom:0}
+#timeline article:before{content:"";position:absolute;top:4px;left:-6px;width:9px;height:9px;border:1px solid #e9a17b;background:var(--ink);border-radius:50%}
+#timeline li:nth-child(1) article:before{background:var(--accent);box-shadow:0 0 18px #ff98677d}
+#timeline article .label{color:var(--accent)}
+#timeline h3{font:normal clamp(28px,3.1vw,49px)/1.12 var(--serif);letter-spacing:-.035em;margin:10px 0 16px;text-wrap:balance}
+#timeline p{max-width:65ch;font-size:clamp(16px,1.25vw,19px)}
+#timeline a{display:inline-block;margin-top:18px;border-bottom:1px solid #ffffff40}
+.feature h2:not(.display){margin-bottom:24px}
+@media(max-width:700px){
+#timeline li{display:block;border-left:1px solid var(--line);margin-left:5px}
+#timeline article{border:0;padding:0 0 42px 22px}
+#timeline li>div{padding:0 0 4px 22px}
+#timeline article:before{top:-17px}
+.journey h2{margin:24px 0 32px}
+}

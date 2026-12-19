@@ -1,32 +1,44 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jayden Bharatsingh — Software developer</title><meta name="description" content="Independent software developer in Michigan. Explore Drift, a live wallpaper editor for Mac.">
-<meta property="og:title" content="Jayden Bharatsingh — Software developer"><meta property="og:description" content="Independent software developer in Michigan. Explore Drift, a live wallpaper editor for Mac.">
-<meta property="og:image" content="https://bharatsjk.github.io/assets/color.png"><meta name="twitter:card" content="summary_large_image">
+<title>Jayden Bharatsingh — Software developer</title><meta name="description" content="Jayden Bharatsingh’s developer journal. Follow my progress from hands-on IT support to building and releasing software.">
+<meta property="og:title" content="Jayden Bharatsingh — Software developer"><meta property="og:description" content="Jayden Bharatsingh’s developer journal. Follow my progress from hands-on IT support to building and releasing software.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
-<body><header class="wrap"><a class="brand" href="#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
+<body><header class="wrap"><a class="brand" href="#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="#home">Home</a><a href="#work">Journal</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
 
 <main id="home"><div class="hero"><canvas aria-hidden="true"></canvas>
 <div class="wrap"><div class="label"><span class="dot"></span>Independent software developer</div>
 <h1>Jayden <em>Bharatsingh</em></h1>
-<p>I build software in Michigan. My first public beta, Drift, turns your videos into live Mac wallpapers.</p>
-<div class="actions"><a class="cta" href="#work">See my work <span>↓</span></a><a href="https://github.com/bharatsjk">GitHub ↗</a></div>
+<p>I started out setting up computers. Now I’m building software for them. Here’s what I’m learning along the way.</p>
+<div class="actions"><a class="cta" href="#work">Follow my progress <span>↓</span></a><a href="https://github.com/bharatsjk">GitHub ↗</a></div>
 <div class="row meta"><span>Michigan, US &nbsp; / &nbsp; <time></time></span><button id="motion">Pause motion Ⅱ</button></div></div></div>
-<section class="wrap ruled" id="work"><div class="row label"><span>01 &nbsp; / &nbsp; Current project</span><span><span class="dot"></span>Public beta 1 · macOS</span></div>
-<article class="feature"><div><h2 class="display"><a href="drift.html">Drift</a></h2>
-<p>Find a loop you love, tune the colors and place a clock behind the subject. Your files and windows stay in front.</p>
-<div class="actions"><a class="cta" href="drift.html">Explore Drift <span>↗</span></a></div></div>
-<figure><div class="stage"><img src="assets/color.png" alt="Drift’s native Color editor with a mountain wallpaper" width="1024" height="650"><div class="sample" aria-hidden="true"><img src="assets/color.png" alt=""></div></div>
-<div class="switch"><div role="group" aria-label="Sample color"><button data-look="amber">Amber</button> <button data-look="glacier">Glacier</button> <button data-look="noir">Noir</button></div>
-<label>Brightness <input type="range" min="20" max="100" value="100" id="light"><output for="light" id="level">100%</output></label></div>
-<figcaption class="caption"><button id="scene">Switch wallpaper ↻</button> · Web demo with sample artwork.</figcaption></figure></article></section>
-<section class="wrap split bio ruled" id="about"><div><div class="label">02 &nbsp; / &nbsp; About</div><h2>Behind the <em class="accent">build.</em></h2></div>
-<div><p class="lead">I started Drift because I wanted to put a video on my Mac desktop and still be able to click my files.</p>
-<p>My background is in hands-on IT support at Walbridge. I worked on PC setup, device enrollment and troubleshooting. I still like working that way when I write software. Build something, use it every day and fix what gets in the way.</p>
-<p>For Drift, I used SwiftUI for the editor, AVFoundation for playback and Core Image for color adjustments.</p>
-<div id="activity"></div><div class="actions"><a href="https://github.com/bharatsjk">GitHub activity ↗</a><a href="https://github.com/bharatsjk/Drift">Drift source ↗</a></div></div></section>
-<section class="wrap ruled contact row" id="contact"><div><div class="label">03 &nbsp; / &nbsp; Contact</div><h3>Have an idea for Drift?</h3><p>Tell me what you’d like to do with your desktop.</p></div>
-<a class="cta" href="https://github.com/bharatsjk/Drift/issues">Send feedback on GitHub ↗</a></section></main>
+<section class="wrap ruled journey" id="work">
+<div class="row label"><span>01 &nbsp; / &nbsp; Developer journal</span><button id="reverse" hidden>Newest first ↑</button></div>
+<h2>How I got <em class="accent">here.</em></h2>
+<ol id="timeline">
+<!-- Add new milestones at the top. Use a time element only when the date is known. -->
+<li>
+<div class="label"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+<article><span class="label">First Mac beta</span><h3>Making a wallpaper behave like wallpaper</h3>
+<p>My first version of Drift played the video, but it covered every file and open window on my desktop. The fix came down to when I set the window level. Setting it after configuring the panel kept the video behind Finder’s icons.</p>
+<a href="drift.html">Explore Drift and try the demo ↗</a></article>
+</li>
+<li>
+<div class="label"><time datetime="2026-12-14">Dec 14, 2026</time></div>
+<article><span class="label">Local AI</span><h3>Getting my Mac to talk back</h3>
+<p>I ran a language model locally with Ollama and used Piper to read its replies aloud. The voice sounded robotic. I asked the model to keep its replies to two sentences so I could hear how a short conversation would sound.</p></article>
+</li>
+<li>
+<div class="label">Earlier</div>
+<article><span class="label">IT internship · Walbridge</span><h3>Setting up around 50 PCs</h3>
+<p>I imaged computers, enrolled devices and helped people with OneDrive and VPN issues. That was my introduction to troubleshooting software on machines that other people relied on every day.</p></article>
+</li>
+</ol></section>
+<section class="wrap split bio ruled" id="about"><div><div class="label">02 &nbsp; / &nbsp; About</div><h2>What’s <em class="accent">next?</em></h2></div>
+<div><p class="lead">I’m an independent developer in Michigan. I want to get better at the work that comes after a first release.</p>
+<p>My next goal is to measure how much power a 4K wallpaper uses on my MacBook Air. I want to test each effect separately and document which ones cost the most battery life.</p>
+<div class="actions"><a href="https://github.com/bharatsjk?tab=repositories">Browse my repositories ↗</a></div></div></section>
+<section class="wrap ruled contact row" id="contact"><div><div class="label">03 &nbsp; / &nbsp; Contact</div><h3>Find me on GitHub</h3><p>Follow my work or leave feedback on a project.</p></div>
+<a class="cta" href="https://github.com/bharatsjk">@bharatsjk ↗</a></section></main>
 <footer class="wrap">© 2026 Jayden Bharatsingh <a href="https://github.com/bharatsjk">GitHub ↗</a><a href="#">Top ↑</a></footer>
-<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="drift.html">Drift beta</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
+<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="#home">Home</a><a href="#work">Journal</a><a href="#about">About</a><a href="#contact">Contact</a><a href="drift.html">Drift beta</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
 </body></html>

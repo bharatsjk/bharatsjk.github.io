@@ -138,3 +138,11 @@ if($('#scene')){
    }).catch(()=>{})
  }
 }
+if($('#reverse')){
+ const order=$('#reverse'),list=$('#timeline')
+ order.hidden=false
+ order.onclick=()=>{
+  list.append(...Array.from(list.children).reverse())
+  order.textContent=list.firstElementChild.querySelector('time')?'Newest first ↑':'Oldest first ↓'
+ }
+}
