@@ -13,13 +13,16 @@ addEventListener('keydown',e=>{
 const sections=[...document.querySelectorAll('main[id],section[id]')]
 function updateNav(){
  document.body.classList.toggle('scrolled',scrollY>64)
- const current=sections.filter(el=>el.getBoundingClientRect().top<innerHeight*.45).pop()
+ const visible=sections.filter(el=>el.getBoundingClientRect().top<innerHeight*.45)
+ const current=visible.find(el=>location.hash==="#"+el.id&&el.getBoundingClientRect().bottom>90) || (innerHeight+scrollY>=document.documentElement.scrollHeight-2 ? $("#about") : visible.pop())
+ const active=current?.id==="home"?"work":current?.id
  document.querySelectorAll('nav a').forEach(a=>{
-  if(current&&a.hash==='#'+current.id)a.setAttribute('aria-current','location')
+  if(active&&a.hash==="#"+active)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')
  })
 }
 addEventListener('scroll',updateNav,{passive:true})
+addEventListener("hashchange",updateNav)
 updateNav()
 if($('time')){
  const format=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
@@ -73,7 +76,7 @@ if(wave){
  sync()
 }
 const stage=$('.stage')
-if(stage){
+if(stage && $("#light")){
  const scenes={amber:['none','#ad553f85'],glacier:['hue-rotate(192deg) saturate(.72)','#397e9990'],noir:['grayscale(1) contrast(1.18)','#736d6685']}
  let selected='amber'
  function demo(){
@@ -136,13 +139,5 @@ if($('#scene')){
      box.append(link)
     }
    }).catch(()=>{})
- }
-}
-if($('#reverse')){
- const order=$('#reverse'),list=$('#timeline')
- order.hidden=false
- order.onclick=()=>{
-  list.append(...Array.from(list.children).reverse())
-  order.textContent=list.firstElementChild.querySelector('time')?'Newest first ↑':'Oldest first ↓'
  }
 }
