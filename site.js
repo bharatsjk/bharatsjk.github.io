@@ -101,7 +101,7 @@ if($("#shot")){
 const notes={
  playback:['Drift playback editor with a sunset sample and loop controls','Editor preview with sample artwork. Select the image to enlarge.'],
  color:['Drift color controls and a warm mountain illustration','Color editor with sample artwork. Select the image to enlarge.'],
- 'welcome-beta2':['Drift Beta 2 welcome screen with Eco, Balanced and Performance modes','Choose a performance mode, then drop in an MP4 or MOV.']
+ collections:['Drift 1.0 library with folders, favorites and playlist controls','Collections in Drift 1.0. Select the image to enlarge.']
 }
 const buttons=document.querySelectorAll('.tabs button')
 buttons.forEach(b=>b.onclick=()=>{
@@ -115,7 +115,7 @@ buttons.forEach(b=>b.onclick=()=>{
  if(location.protocol==='https:'){
   fetch('https://api.github.com/repos/bharatsjk/Drift/releases',{credentials:'omit'}).then(r=>r.ok?r.json():[]).then(releases=>{
    const zip=releases.flatMap(r=>r.assets).find(a=>a.name===$('.cta').getAttribute('href').split('/').pop())
-   if(zip)$('#count').textContent=zip.download_count.toLocaleString()+(zip.download_count===1?' Beta 2 download on GitHub':' Beta 2 downloads on GitHub')
+   if(zip)$('#count').textContent=zip.download_count.toLocaleString()+(zip.download_count===1?' Drift 1.0 download on GitHub':' Drift 1.0 downloads on GitHub')
   }).catch(()=>{})
  }
 }

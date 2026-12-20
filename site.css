@@ -104,7 +104,7 @@ h2{font-size:clamp(34px,3.6vw,53px)}
 .track a span{display:none}
 }
 @media(max-width:700px){
-nav a[href$="#past"],nav a[href$="#future"]{display:none}
+nav a[href$="#work"],nav a[href$="#future"]{display:none}
 nav a{padding:7px 10px;font-size:12px}
 .portfolio .hero h1{font-size:min(12vw,65px)}
 .path-heading{padding:20px 0;display:block}
@@ -136,7 +136,12 @@ body.career{background:white;animation:none}
 .when,.skills{font-size:8pt;padding:0;margin:3pt 0}.when{border-bottom:1px solid #aaa}
 .steps h2{font-size:14pt;margin:3pt 0}.steps p,.steps .role{font-size:10pt;line-height:1.35;max-width:none;margin-bottom:3pt}
 }
-.project-index #past{display:flex;align-items:baseline;gap:5vw;padding:35px 0}
+.now{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0;color:var(--muted);font-size:14px}
+.now h2.label{margin:0;font:inherit;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+#past .row>h2{font-size:clamp(27px,2.6vw,38px);margin:0}
+#past .row{flex-wrap:wrap;gap:12px}
+#past .row em{font-family:var(--serif);font-weight:400;color:#ffcb9f}
+.tabs{flex-wrap:wrap}
 .project-index h2{margin:0;white-space:nowrap}
 .project-index #future{border-top:1px solid var(--line);padding:38px 0}
 #past p{font-size:15px;max-width:55ch}
@@ -167,7 +172,7 @@ body.career{background:white;animation:none}
 .concept-list svg{width:19px;height:19px}
 .concept-list a[aria-current],.concept-list a[aria-current] *{color:var(--accent)}
 @media(max-width:760px){
-.project-index #past{display:block;padding:28px 0}
+
 #past p{margin-top:12px}
 #future .row{flex-wrap:wrap;gap:8px}
 .gallery-buttons .label{display:none}
