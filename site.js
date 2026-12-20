@@ -180,13 +180,14 @@ if($('.concept-strip')){
   if(index===active)return
   active=index
   links.forEach((link,i)=>i===index?link.setAttribute('aria-current','true'):link.removeAttribute('aria-current'))
-  $('#position').textContent=String(index+1).padStart(2,'0')+' / 08'
+  $('#position').textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')
   $('#selected-concept').textContent=slides[index].querySelector('h3').textContent
  }
  function showSlide(n){
   const i=(n+slides.length)%slides.length
   strip.scrollTo({left:i*strip.clientWidth,behavior:Math.abs(i-active)>1?'instant':motion()})
  }
+ $('.concept-rule').style.setProperty('--step',100/slides.length+'%')
  $('.gallery-buttons').hidden=false
  document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>showSlide(selected()+Number(button.dataset.step)))
  links.forEach((link,i)=>link.onclick=e=>{
