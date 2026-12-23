@@ -1,30 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EngineKit — Ocarina of Time on iOS · Jayden Bharatsingh</title>
+<title>Ocarina OOT + MM Mobile Remastered · Jayden Bharatsingh</title>
 <meta name="description" content="Building a native iOS port of the Nintendo 64 game Ocarina of Time with Swift, Metal and a Backbone controller. A development journal by Jayden Bharatsingh.">
-<meta property="og:title" content="EngineKit — Ocarina of Time on iOS">
+<meta property="og:title" content="Ocarina OOT + MM Mobile Remastered">
 <meta property="og:description" content="My route from a spinning triangle to the first dungeon, building a custom iPhone engine in Swift and Metal.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css?v=9"><script defer src="site.js?v=9"></script><style>
 .intro{display:grid;grid-template-columns:1fr 1.12fr;gap:4vw;align-items:center;padding:48px 0 60px}
 .intro img{border-radius:24px;border:1px solid var(--line)}
-.intro h1{font-size:clamp(56px,7.7vw,126px);line-height:1;letter-spacing:-.075em;font-weight:500;margin:24px 0 14px}
+.intro>div{container-type:inline-size;min-width:0}.intro h1{font-size:9.4cqi;line-height:1.06;letter-spacing:-.06em;font-weight:500;margin:24px 0 14px}
 .intro em,.chapter em{color:#ffda9a;font-family:var(--serif);font-weight:400}
-.intro h2{font:italic 400 clamp(27px,3vw,50px)/1.08 var(--serif);letter-spacing:-.04em;margin-bottom:24px}
+.intro h1 em{display:block}
 .chapter{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;padding:clamp(36px,5vw,80px) 0}
 .chapter h2{font:400 clamp(32px,3.6vw,60px)/1.07 var(--serif);letter-spacing:-.045em;margin-top:14px;max-width:16ch}
 .chapter p{font-size:clamp(17px,1.4vw,21px);max-width:58ch;color:#ded8cf}
 .chapter p+p{margin-top:1em}
 .chapter .label{color:#f3b88a}
 .note{padding:20px 0 40px;max-width:75ch;font-size:14px}
-@media(max-width:840px){.intro,.chapter{grid-template-columns:1fr;gap:24px}.intro{padding:24px 0 40px}.intro h1{font-size:14vw}.chapter h2{max-width:none}}
+@media(max-width:840px){.intro,.chapter{grid-template-columns:1fr;gap:24px}.intro{padding:24px 0 40px}.chapter h2{max-width:none}}
 </style></head>
 <body><header class="wrap"><a class="brand" href="index.html#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="index.html#work">Current</a><a href="index.html#past">Past</a><a href="index.html#future">Future</a><a href="index.html#about">About</a><a href="experience.html">Experience</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
 <main class="wrap">
 <div class="intro"><div>
 <div class="label"><span class="dot"></span>iOS &nbsp; / &nbsp; Swift + Metal</div>
-<h1>EngineKit</h1>
-<h2><em>Ocarina of Time</em> on iPhone</h2>
-<p class="lead">I wanted to play one of my favorite Nintendo 64 games on my phone with a Backbone controller. I also wanted to know what it takes to build the engine myself.</p>
+<h1>Ocarina OOT + MM <em>Mobile Remastered</em></h1>
+<p class="lead">I’m building EngineKit, a native iPhone engine for my Ocarina of Time prototype. My long-term goal is to connect it to Majora’s Mask through a song and a shared save.</p>
 <div class="actions"><a class="cta" href="#prototype">Inside the prototype ↓</a><a href="index.html#work">← Portfolio</a></div>
 </div><img src="assets/ocarina.svg" alt="Illustration of a blue ocarina floating over a moonlit forest" width="800" height="560" style="display:block;width:100%;height:auto"></div>
 <section class="chapter" id="prototype"><div><div class="label">01 / Prototype v0.0.20</div><h2>From a triangle to <em>72 places</em></h2></div>
