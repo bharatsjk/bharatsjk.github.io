@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ocarina OOT + MM Mobile Remastered · Jayden Bharatsingh</title>
-<meta name="description" content="Building a native iOS port of the Nintendo 64 game Ocarina of Time with Swift, Metal and a Backbone controller. A development journal by Jayden Bharatsingh.">
-<meta property="og:title" content="Ocarina OOT + MM Mobile Remastered">
+<title>The Legend of Zelda: Hero of Time · Jayden Bharatsingh</title>
+<meta name="description" content="Jayden Bharatsingh’s independent iOS fan project. Follow the first dungeon playthrough, the Kokiri Forest redesign and performance testing in Swift and Metal.">
+<meta property="og:title" content="The Legend of Zelda: Hero of Time">
 <meta property="og:description" content="My route from a spinning triangle to the first dungeon, building a custom iPhone engine in Swift and Metal.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css?v=9"><script defer src="site.js?v=9"></script><style>
 .intro{display:grid;grid-template-columns:1fr 1.12fr;gap:4vw;align-items:center;padding:48px 0 60px}
 .intro img{border-radius:24px;border:1px solid var(--line)}
-.intro>div{container-type:inline-size;min-width:0}.intro h1{font-size:9.4cqi;line-height:1.06;letter-spacing:-.06em;font-weight:500;margin:24px 0 14px}
+.intro>div{container-type:inline-size;min-width:0}.intro h1{font-size:10cqi;line-height:1.06;letter-spacing:-.06em;font-weight:500;margin:24px 0 14px}
 .intro em,.chapter em{color:#ffda9a;font-family:var(--serif);font-weight:400}
 .intro h1 em{display:block}
 .chapter{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;padding:clamp(36px,5vw,80px) 0}
@@ -17,30 +17,37 @@
 .chapter .label{color:#f3b88a}
 .note{padding:20px 0 40px;max-width:75ch;font-size:14px}
 @media(max-width:840px){.intro,.chapter{grid-template-columns:1fr;gap:24px}.intro{padding:24px 0 40px}.chapter h2{max-width:none}}
+details{margin-top:1.5rem;border-block:1px solid var(--line);padding:1rem 0}summary{color:#ffda9a;cursor:pointer}details p{margin-top:1em;font-size:16px!important}summary:focus-visible{outline:2px solid var(--accent)}
 </style></head>
 <body><header class="wrap"><a class="brand" href="index.html#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="index.html#work">Current</a><a href="index.html#past">Past</a><a href="index.html#future">Future</a><a href="index.html#about">About</a><a href="experience.html">Experience</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
 <main class="wrap">
 <div class="intro"><div>
-<div class="label"><span class="dot"></span>iOS &nbsp; / &nbsp; Swift + Metal</div>
-<h1>Ocarina OOT + MM <em>Mobile Remastered</em></h1>
-<p class="lead">I’m building EngineKit, a native iPhone engine for my Ocarina of Time prototype. My long-term goal is to connect it to Majora’s Mask through a song and a shared save.</p>
-<div class="actions"><a class="cta" href="#prototype">Inside the prototype ↓</a><a href="index.html#work">← Portfolio</a></div>
+<div class="label"><span class="dot"></span>iOS &nbsp; / &nbsp; Swift + Metal &nbsp; / &nbsp; v0.0.29</div>
+<h1>The Legend of Zelda <em>Hero of Time</em></h1>
+<p class="lead">I’m building the opening of <i>Ocarina of Time</i> for iPhone with my own Swift and Metal engine, EngineKit. My first chapter follows Link from his tree house to his first steps outside the forest.</p>
+<div class="actions"><a class="cta" href="#prototype">Read the devlog ↓</a><a href="index.html#work">← Portfolio</a></div>
 </div><img src="assets/ocarina.svg" alt="Illustration of a blue ocarina floating over a moonlit forest" width="800" height="560" style="display:block;width:100%;height:auto"></div>
-<section class="chapter" id="prototype"><div><div class="label">01 / Prototype v0.0.20</div><h2>From a triangle to <em>72 places</em></h2></div>
-<div><p>My first test was a spinning triangle. I plugged in a Backbone, moved the stick and watched it respond. Now I can walk through rooms from <i>The Legend of Zelda: Ocarina of Time</i>, open chests, try basic combat and pick up where I left off.</p>
-<p>I’m writing the gameplay systems in Swift and drawing the world with Metal. The app runs natively on iOS and reads game data from my own copy. Its exploration mode can load 72 locations. Only some connect through ordinary play.</p></div></section>
-<section class="chapter"><div><div class="label">02 / Gameplay</div><h2>The first test is a <em>crawlspace</em></h2></div>
-<div><p>The prototype starts outside Link’s house with a sword and shield already equipped. That shortcut hid a problem. In the original, reaching the sword chest means crawling through a narrow passage. My engine can draw that passage, but the player can’t crawl through it yet.</p>
-<p>I’m working toward one continuous run from a new save through the Great Deku Tree and its boss. That means making objects remember what happened, letting characters respond to it and keeping those changes intact after a reload. The full story and boss fights are still ahead.</p></div></section>
+<section class="chapter" id="prototype"><div><div class="label">01 / v0.0.29 · December 23, 2026</div><h2>One run to <em>Hyrule Field</em></h2></div>
+<div><p>My first prototype could load 72 places, but Link couldn’t crawl through the passage to his first sword. That tiny tunnel became a better test of the engine than the size of the map.</p>
+<p>In v0.0.29, an automated player started a new game, earned the sword and shield, defeated the first boss and walked out into Hyrule Field. It took 22 minutes and 18 seconds on a Mac build. The program knew the layout and used only controller inputs.</p>
+<p>That proves the route works. I still need to see how easily a player can find it on an iPhone. The opening dream and parts of the cutscenes are unfinished.</p>
+<details><summary>Browse earlier milestones</summary>
+<p><b>v0.0.1–0.0.8</b> · I connected a Backbone controller to a spinning triangle, then built an offline importer and a room viewer.</p>
+<p><b>v0.0.9–0.0.20</b> · I added movement, saves, connected rooms, combat, dialogue and music. The first audit exposed the gaps between these systems.</p>
+<p><b>v0.0.21–0.0.28</b> · Persistent switches, crawling, swimming, shops and individual enemy behaviors made the first dungeon playable from its entrance.</p></details></div></section>
+<section class="chapter"><div><div class="label">02 / In progress · Kokiri Forest</div><h2>Small in the woods. <em>At home in town.</em></h2></div>
+<div><p>I want Link to reach a railing comfortably and still have to look way up to see the treetops. I’m keeping the village at a child’s scale and using roots, canopy height and distant trees to make the forest feel enormous.</p>
+<p>The local build has mossy stepping stones, carved entrances, hanging vines and plank porches. My next pass starts at the front door. The arch still looks attached to the trunk. I want the grain to follow the opening and the threshold to show where people walk every day.</p>
+<p>Next up are Navi’s wings and glow, grass that bends and cuts, and water that moves around Link’s legs. The Great Deku Tree’s exterior will frame the approach. Its interior gets a separate art pass later.</p></div></section>
 <section class="chapter"><div><div class="label">03 / Performance</div><h2>What fits in <em>8.33 ms?</em></h2></div>
-<div><p>That’s the time available for each frame at 120 FPS. I keep gameplay timing separate from rendering so a faster display won’t make a swing or a jump finish sooner.</p>
-<p>On my iPhone 17 Pro, early room tests reached 120 FPS at a widescreen internal resolution of 4696 × 2160. I also saw dips to 104–108 FPS while walking. The phone scales that image down to its screen. Sustaining that rate through combat on battery is still a goal.</p></div></section>
-<section class="chapter"><div><div class="label">04 / Development</div><h2>How I use <em>AI</em></h2></div>
-<div><p>I set the milestones, test builds on my phone and decide what counts as playable. I use Claude Code to help write Swift, run tests and review changes in separate sessions. I keep versioned checkpoints so I can go back when a change breaks something.</p>
-<p>One audit found that 32 enemy types shared a single behavior. A fight could start and finish, yet every opponent fought the same way. Now I want to see how each one reacts when I move, attack or back away.</p></div></section>
+<div><p>That’s one frame at 120 FPS. I keep the simulation clock separate from rendering so a faster screen won’t shorten a jump or a sword swing.</p>
+<p>Early room tests on my iPhone 17 Pro reached 120 FPS. The new forest is a heavier scene. At 1440p on the Mac, the wide view took about 11 ms per frame and the waterfall view took 14.6 ms. My target is 1440p at 120 FPS on the phone. Sustained performance and heat still need device testing.</p></div></section>
+<section class="chapter"><div><div class="label">04 / Workflow</div><h2>How I check <em>the work</em></h2></div>
+<div><p>I set the art direction, play builds with a Backbone and compare screenshots from the same camera positions. I use Claude Code to help implement features and review changes. I keep a recovery checkpoint for each milestone.</p>
+<p>For v0.0.29, 650 simulator tests and 22 tool tests passed. The end-to-end run checks whether those pieces work together. I still judge the feel of the controls and the look of the forest by playing.</p></div></section>
 <section class="chapter"><div><div class="label">05 / Long-term vision</div><h2>A song between <em>two worlds</em></h2></div>
-<div><p>Once the original adventure works from beginning to end, I’d like to create an optional remaster with new models, textures, flowing water, moving grass and menus designed around the controller. I’d trade some resolution for those details and try 1440p at 120 FPS.</p>
-<p>My favorite idea starts after the credits. A new cutscene would teach you a song that connects <i>Ocarina of Time</i> and <i>Majora’s Mask</i>. Play it to return to Hyrule for an unfinished side quest, then head back to Termina. One save would remember where you left each world.</p></div></section>
+<div><p>I’d like the title screen to look out over the live village, with the same moving water and light you see when you play.</p>
+<p>My longer-term idea starts after the credits. A song would let you travel between Hyrule and Termina, with one save remembering what you left unfinished in each world. <i>Majora’s Mask</i> is still a future project.</p></div></section>
 <p class="note">An independent fan project in development. This site offers no game download or Nintendo assets. EngineKit is unaffiliated with Nintendo.</p>
 </main>
 <footer class="wrap">© 2026 Jayden Bharatsingh <a href="https://github.com/bharatsjk">GitHub ↗</a><a href="#">Top ↑</a></footer>
