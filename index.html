@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jayden Bharatsingh — Software developer</title><meta name="description" content="Jayden Bharatsingh, software developer in Michigan. Explore The Legend of Zelda: Hero of Time, Forge for iPhone, SaveBridge and Drift for Mac.">
-<meta property="og:title" content="Jayden Bharatsingh — Software developer"><meta property="og:description" content="Jayden Bharatsingh, software developer in Michigan. Explore The Legend of Zelda: Hero of Time, Forge for iPhone, SaveBridge and Drift for Mac.">
+<title>Jayden Bharatsingh — Software developer</title><meta name="description" content="Jayden Bharatsingh, software developer in Michigan. Explore MP3 Player for Mac, The Legend of Zelda: Hero of Time, Forge, SaveBridge and Drift.">
+<meta property="og:title" content="Jayden Bharatsingh — Software developer"><meta property="og:description" content="Jayden Bharatsingh, software developer in Michigan. Explore MP3 Player for Mac, The Legend of Zelda: Hero of Time, Forge, SaveBridge and Drift.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="site.css?v=9"><script defer src="site.js?v=9"></script></head>
 <body class="portfolio"><header class="wrap"><a class="brand" href="#home" aria-label="Jayden Bharatsingh">JB<span>.</span></a><nav aria-label="Main"><a href="#work">Current</a><a href="#past">Past</a><a href="#future">Future</a><a href="#about">About</a><a href="experience.html">Experience</a></nav><button class="shortcut" aria-label="Open quick links" aria-keyshortcuts="Meta+k Control+k">⌘ K</button></header>
 
@@ -13,7 +13,36 @@
 <div class="row meta"><time></time><button id="motion">Pause motion Ⅱ</button></div>
 </div></div>
 <section class="wrap ruled now" id="work">
-<div class="row label"><span><span class="dot"></span>Current project</span><span>iOS · v0.0.29</span></div>
+<div class="row label"><span><span class="dot"></span>Current projects</span><span>macOS · v0.2.0</span></div>
+<article id="mp3-player" class="fitness" style="--tone:#ffc19a;background:linear-gradient(115deg,#211917,#171415 65%,#271a17);margin-bottom:2rem">
+<div class="concept-text" style="container-type:inline-size">
+<h2 style="font-size:15cqi">MP3 <em style="display:inline">Player</em></h2>
+<p>I built a Mac music player because I was tired of seeing one album split into several copies whenever a guest artist appeared. The player keeps the album together and lists guest tracks under “Appears On” on each artist’s page.</p>
+<p style="margin-top:1em">Drop in a song to play it offline, follow along with synced lyrics, or keep a spinning record floating above your work.</p>
+<details style="margin-top:1.4rem"><summary class="cta" style="cursor:pointer">Explore features <span aria-hidden="true">⌄</span></summary>
+<div style="display:grid;gap:1em;margin-top:1.4em">
+<p><strong style="color:var(--tone)">Library.</strong> Index local folders and external drives. Fix artist credits or merge split albums without changing the original audio files.</p>
+<p><strong style="color:var(--tone)">Playback.</strong> Shuffle an album, repeat one song or control playback from the menu bar. Switch between cover art, lyrics and full-screen Vinyl without interrupting the music.</p>
+<p><strong style="color:var(--tone)">Lyrics.</strong> Follow timed LRC files or jump to a line. On-device transcription is experimental on macOS 26. So far, tests cover speech only.</p>
+<p><strong style="color:var(--tone)">Under the hood.</strong> SwiftUI and AppKit share a single playback session. SQLite stores the library and local edits. One regression test checks that a 12-track album stays together across two rescans.</p>
+</div></details></div>
+<svg viewBox="0 0 500 390" style="width:100%;height:auto;display:block;max-height:510px" aria-hidden="true">
+<defs>
+<radialGradient id="mpHalo"><stop stop-color="#ea865a" stop-opacity=".38"/><stop offset="1" stop-color="#ea865a" stop-opacity="0"/></radialGradient>
+<linearGradient id="mpEdge" x2="1" y2="1"><stop stop-color="#ffe5c9"/><stop offset=".36" stop-color="#393436"/><stop offset=".76" stop-color="#181414"/><stop offset="1" stop-color="#be9989"/></linearGradient>
+<linearGradient id="mpLabel" x2=".5" y2="1"><stop stop-color="#ffcf9e"/><stop offset="1" stop-color="#e67d58"/></linearGradient>
+<linearGradient id="mpShine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9d8" stop-opacity=".21"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="246" cy="194" rx="247" ry="194" fill="url(#mpHalo)"/>
+<g transform="translate(244 194)"><circle cy="8" r="157" fill="#090707" opacity=".6"/><circle r="157" fill="#0c0c0f" stroke="url(#mpEdge)" stroke-width="2"/>
+<g fill="none" stroke="#f4e0ca" stroke-width=".7"><circle r="59" opacity="0.08"/><circle r="60.68" opacity="0.14"/><circle r="62.36" opacity="0.11"/><circle r="64.04" opacity="0.19"/><circle r="65.72" opacity="0.09"/><circle r="67.4" opacity="0.13"/><circle r="69.08" opacity="0.08"/><circle r="70.76" opacity="0.14"/><circle r="72.44" opacity="0.11"/><circle r="74.12" opacity="0.19"/><circle r="75.8" opacity="0.09"/><circle r="77.48" opacity="0.13"/><circle r="79.16" opacity="0.08"/><circle r="80.84" opacity="0.14"/><circle r="82.52" opacity="0.11"/><circle r="84.2" opacity="0.19"/><circle r="85.88" opacity="0.09"/><circle r="87.56" opacity="0.13"/><circle r="89.24" opacity="0.08"/><circle r="90.92" opacity="0.14"/><circle r="92.6" opacity="0.11"/><circle r="94.28" opacity="0.19"/><circle r="95.96000000000001" opacity="0.09"/><circle r="97.64" opacity="0.13"/><circle r="99.32" opacity="0.08"/><circle r="101" opacity="0.14"/><circle r="102.68" opacity="0.11"/><circle r="104.36" opacity="0.19"/><circle r="106.03999999999999" opacity="0.09"/><circle r="107.72" opacity="0.13"/><circle r="109.4" opacity="0.08"/><circle r="111.08" opacity="0.14"/><circle r="112.75999999999999" opacity="0.11"/><circle r="114.44" opacity="0.19"/><circle r="116.12" opacity="0.09"/><circle r="117.8" opacity="0.13"/><circle r="119.47999999999999" opacity="0.08"/><circle r="121.16" opacity="0.14"/><circle r="122.84" opacity="0.11"/><circle r="124.52" opacity="0.19"/><circle r="126.2" opacity="0.09"/><circle r="127.88" opacity="0.13"/><circle r="129.56" opacity="0.08"/><circle r="131.24" opacity="0.14"/><circle r="132.92000000000002" opacity="0.11"/><circle r="134.6" opacity="0.19"/><circle r="136.28" opacity="0.09"/><circle r="137.95999999999998" opacity="0.13"/><circle r="139.64" opacity="0.08"/><circle r="141.32" opacity="0.14"/><circle r="143" opacity="0.11"/><circle r="144.68" opacity="0.19"/><circle r="146.36" opacity="0.09"/><circle r="148.04" opacity="0.13"/></g>
+<g fill="url(#mpShine)" transform="rotate(-32)"><path d="M0 0-70-138Q0-172 70-138Z"/><path d="M0 0-70-138Q0-172 70-138Z" transform="rotate(180)"/></g>
+<g stroke="#08080a" stroke-width="2" fill="none"><circle r="86"/><circle r="113"/><circle r="139"/></g>
+<circle r="55" fill="url(#mpLabel)"/><circle r="50" fill="none" stroke="#461c11" opacity=".55"/>
+<g fill="#301b13" text-anchor="middle"><text y="-17" font-family="Georgia,serif" font-size="18" font-style="italic">Side A</text><text y="29" font-family="monospace" letter-spacing="2" font-size="8">33⅓ RPM</text></g>
+<circle r="6" fill="#181110" stroke="#ffdfbf"/></g></svg>
+</article>
+<div class="row label" style="justify-content:flex-end"><span>iOS · v0.0.29</span></div>
 <article class="fitness" style="--tone:#ffdf9f;background:linear-gradient(105deg,#131b18,#0e201e)">
 <div class="concept-text" style="container-type:inline-size"><h2 style="font-size:9.4cqi;line-height:1.08"><a href="enginekit.html">The Legend of Zelda <em style="display:block">Hero of Time</em></a></h2>
 <p>I’m building a native iPhone adventure in Swift and Metal. An automated player made it from New Game to Hyrule Field using controller inputs alone. Now I’m reworking Kokiri Forest to feel like home from a child’s point of view.</p>
@@ -97,5 +126,5 @@
 </div></section>
 </main>
 <footer class="wrap">© 2026 Jayden Bharatsingh <a href="https://github.com/bharatsjk">GitHub ↗</a><a href="#">Top ↑</a></footer>
-<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="enginekit.html">The Legend of Zelda: Hero of Time</a><a href="#savebridge">SaveBridge</a><a href="#concept-3">Forge 1.0</a><a href="#past">Past</a><a href="#future">Future</a><a href="#about">About</a><a href="experience.html">Experience</a><a href="drift.html">Drift 1.0</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
+<dialog aria-label="Quick links"><div class="row"><span class="label">Quick links</span><button aria-label="Close">✕</button></div><a href="#mp3-player">MP3 Player</a><a href="enginekit.html">The Legend of Zelda: Hero of Time</a><a href="#savebridge">SaveBridge</a><a href="#concept-3">Forge 1.0</a><a href="#past">Past</a><a href="#future">Future</a><a href="#about">About</a><a href="experience.html">Experience</a><a href="drift.html">Drift 1.0</a><a href="https://github.com/bharatsjk">GitHub ↗</a></dialog>
 </body></html>
